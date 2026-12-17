@@ -9,7 +9,7 @@ content:
     format: json
     fields:
       - name: notice
-        label: 臨時のお知らせ（ページの一番上に帯で表示されます。空欄なら表示されません）
+        label: 臨時のお知らせ（毎日表示されます。曜日ごとのメッセージの後ろに続きます。空欄なら曜日ごとのメッセージだけ表示されます）
         type: string
       - name: noticeSettings
         label: お知らせの文字スクロール
@@ -27,6 +27,17 @@ content:
           - name: speed
             label: スクロールの速さ（1周にかかる秒数・小さいほど速い）
             type: number
+      - name: noticeByWeekday
+        label: 曜日ごとのお知らせ（その曜日のメッセージが、臨時のお知らせの前に表示されます。空欄の曜日は臨時のお知らせだけ表示されます。月曜日は定休日のため臨時のお知らせは表示されません）
+        type: object
+        fields:
+          - { name: mon, label: 月曜日のメッセージ, type: string }
+          - { name: tue, label: 火曜日のメッセージ, type: string }
+          - { name: wed, label: 水曜日のメッセージ, type: string }
+          - { name: thu, label: 木曜日のメッセージ, type: string }
+          - { name: fri, label: 金曜日のメッセージ, type: string }
+          - { name: sat, label: 土曜日のメッセージ, type: string }
+          - { name: sun, label: 日曜日のメッセージ, type: string }
       - name: news
         label: お知らせ一覧
         type: object

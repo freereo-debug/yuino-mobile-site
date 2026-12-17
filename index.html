@@ -938,6 +938,15 @@
     "mode": "横",
     "speed": 20
   },
+  "noticeByWeekday": {
+    "mon": "本日は定休日です。明日10時より営業いたします。スマホの困りごとは、公式LINEでもご相談いただけます",
+    "tue": "今週も元気に営業中！スマホの困りごとは、どんな小さなことでもご相談ください",
+    "wed": "画面割れ・バッテリー交換、データそのままで修理できます",
+    "thu": "料金プランの見直しや格安SIMへの乗り換えも、ご相談ください",
+    "fri": "週末前のスマホチェックに。ガラスコーティングもおすすめです",
+    "sat": "土曜日も営業中！ご家族のスマホ相談もどうぞ",
+    "sun": "日曜日も営業中！スマホ買取・中古スマホ販売もご相談ください"
+  },
   "video3": {
     "title": "ゆいの輪モバイルのご紹介",
     "src": "/videos/video3.mp4",
@@ -964,10 +973,17 @@
     setHTML("hero-headline",esc(hero.headline).replace(/\n/g,"<br>"));
     setText("hero-lead",hero.lead);
     var hp=document.getElementById("hero-photo"); if(hp&&hero.photo) hp.setAttribute("src",hero.photo);
-    if(d.notice && String(d.notice).trim()){
+    var noticeParts=[];
+    var wdKeys=["sun","mon","tue","wed","thu","fri","sat"];
+    var wdIdx;
+    try{ wdIdx=wdKeys.indexOf(new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:"Asia/Tokyo"}).format(new Date()).toLowerCase()); }catch(e){ wdIdx=new Date().getDay(); }
+    var wdMsg=(d.noticeByWeekday||{})[wdKeys[wdIdx]];
+    if(wdMsg && String(wdMsg).trim()) noticeParts.push(String(wdMsg).trim());
+    if(wdKeys[wdIdx]!=="mon" && d.notice && String(d.notice).trim()) noticeParts.push(String(d.notice).trim());
+    if(noticeParts.length){
       var bar=document.getElementById("notice-bar");
       var ntxt=document.getElementById("notice-text");
-      ntxt.textContent=d.notice; bar.style.display="block";
+      ntxt.textContent=noticeParts.join("　"); bar.style.display="block";
       var ns=d.noticeSettings||{};
       var mode=ns.mode;
       if(!mode){ mode=(ns.scroll===true||ns.scroll==="scroll")?"横":"なし"; }
